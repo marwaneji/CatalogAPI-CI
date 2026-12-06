@@ -14,9 +14,13 @@ namespace IntegrationTests.Fixtures
         : WebApplicationFactory<Program>
     {
         // Base de données réservée aux tests
-        public const string TestConnectionString =
-            "Server=(localdb)\\localdbtest;Database=CatalogDB_Test;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True";
+        // public const string TestConnectionString =
+        // "Server=(localdb)\\localdbtest;Database=CatalogDB_Test;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True";
 
+        public static readonly string TestConnectionString =
+    Environment.GetEnvironmentVariable("TEST_CONNECTION_STRING")
+    ??
+    "Server=(localdb)\\localdbtest;Database=CatalogDB_Test;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True";
         protected override void ConfigureWebHost(
             IWebHostBuilder builder)
         {
