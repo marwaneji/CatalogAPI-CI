@@ -1,0 +1,6 @@
+@catalogAPI_Marwa_HostAddress = http://localhost:5127
+
+GET {{catalogAPI_Marwa_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

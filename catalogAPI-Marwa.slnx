@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="AppTests/AppTests.csproj" Id="f5081fa7-cbe3-4c9c-8d89-bf39addda8bb" />
+  <Project Path="catalogAPI-Marwa/catalogAPI-Marwa.csproj" />
+  <Project Path="IntegrationTests/IntegrationTests.csproj" Id="3bcce0fa-63fd-4692-a6ef-c98a0ab90f67" />
+</Solution>
