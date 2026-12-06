@@ -9,7 +9,7 @@ namespace AppTests
         {
             var mathematics = new Mathematics();
             var result = mathematics.Sum(5, 10);
-            Assert.Equal(25, result);
+            Assert.Equal(15, result);
         }
         [Fact]
         public void Sum_NegativeAndPositiveNumbers_ReturnsCorrectResult()
