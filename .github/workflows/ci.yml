@@ -1,0 +1,40 @@
+
+name: CatalogAPI CI Pipeline
+
+# Déclencheurs : push ou pull request sur main
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-unit-tests:
+    name: Build & Unit Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Extraction du code source
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Configuration du SDK .NET
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      # 3. Restauration des dépendances NuGet
+      - name: Restore dependencies
+        run: dotnet restore
+
+      # 4. Compilation de la solution
+      - name: Build solution
+        run: dotnet build --no-restore --configuration Release
+
+      # 5. Exécution des tests unitaires
+      - name: Run Unit Tests
+        run: >
+          dotnet test AppTests/AppTests.csproj
+          --no-build
+          --configuration Release
